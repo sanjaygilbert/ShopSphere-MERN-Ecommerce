@@ -12,7 +12,7 @@ export default function Profile() {
 
   return (
     <div className="profile-page">
-      <div className="profile-card">
+      <div className="profile-card d-flex flex-column align-center">
         <h1>My Account</h1>
         <p>Welcome to ShopSphere!</p>
 
@@ -24,7 +24,7 @@ export default function Profile() {
           </>
         )}
 
-        <button onClick={handleLogout}>Logout</button>
+        <button className="btn-solid theme-danger" onClick={handleLogout}>Logout</button>
       </div>
     </div>
   );

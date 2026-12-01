@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
@@ -12,6 +13,7 @@ export default function Register() {
     password: "",
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +31,7 @@ export default function Register() {
     setLoading(true);
 
     try {
-      await register(form);
+      await register(form.name, form.email, form.password);
       setSuccess("Registration successful! Please login.");
       setTimeout(() => navigate("/login"), 1200);
     } catch (err) {
@@ -73,16 +75,32 @@ export default function Register() {
         />
 
         <label>Password</label>
-        <input
-          type="password"
-          placeholder="Minimum 8 characters"
-          value={form.password}
-          onChange={(e) =>
-            setForm({ ...form, password: e.target.value })
-          }
-          minLength={8}
-          required
-        />
+
+        <div className="password-input-wrapper">
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Minimum 8 characters"
+            value={form.password}
+            onChange={(e) =>
+              setForm({ ...form, password: e.target.value })
+            }
+            minLength={8}
+            required
+          />
+
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <EyeOff size={20} />
+            ) : (
+              <Eye size={20} />
+            )}
+          </button>
+        </div>
 
         <button type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Create Account"}

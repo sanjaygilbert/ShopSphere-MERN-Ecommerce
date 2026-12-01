@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -21,12 +22,18 @@ function Navbar() {
         <Link to="/products">Products</Link>
         <Link to="/cart">🛒 Cart</Link>
         <Link to="/my-orders">My Orders</Link>
-        <Link to="/admin/products">admin product</Link>
+
+        {/* Admin-only link */}
+        {user?.role === "admin" && (
+          <Link to="/admin/products">Admin Products</Link>
+        )}
 
         {user ? (
           <>
             <Link to="/profile">Profile</Link>
-            <button onClick={handleLogout}>Logout</button>
+            <button className="btn-solid theme-danger" onClick={handleLogout}>
+              Logout
+            </button>
           </>
         ) : (
           <>
