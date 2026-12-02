@@ -6,6 +6,7 @@ import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 
 dotenv.config({
   path: new URL("../.env", import.meta.url)
@@ -36,6 +37,9 @@ app.use("/api/orders", orderRoutes);
 
 // users router
 app.use("/api/users", userRoutes);
+
+// review router
+app.use("/api/reviews", reviewRoutes);
 
 // Start server
 const startServer = async () => {
