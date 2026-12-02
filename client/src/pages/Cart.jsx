@@ -107,9 +107,9 @@ function Cart() {
 
           <h2>Total: ₹{subtotal.toLocaleString("en-IN")}</h2>
 
-          <Link to="/checkout">Proceed to Checkout</Link><br />
-
-          <Link to="/products">Continue Shopping</Link>
+          <Link className="btn-outline theme-primary w-12" to="/checkout"> Proceed to Checkout</Link>
+          <br />
+          <Link className="btn-outline theme-primary w-12" to="/products">Continue Shopping</Link>
         </div>
       </div>
     </div>
