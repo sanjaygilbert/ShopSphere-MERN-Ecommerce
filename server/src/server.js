@@ -15,13 +15,18 @@ dotenv.config({
 const app = express();
 
 // Middleware
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://shopsphere-frontend-eight.vercel.app",
+  "https://shopsphere-frontend-mojl9je8i-sanjay-7ba3.vercel.app"
+];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://shopsphere-frontend-eight.vercel.app"
-  ],
+  origin: allowedOrigins,
   credentials: true
 }));
+
 
 app.use(express.json());
 
